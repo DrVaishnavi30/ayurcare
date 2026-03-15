@@ -1,0 +1,698 @@
+/* =======================================
+   AyurCare - CSS Variables & Globals
+   ======================================= */
+:root {
+    --primary: #2E7D32;      /* Natural Green */
+    --secondary: #66BB6A;    /* Soft Green */
+    --bg: #F5F7F2;           /* Off-White Herbal Background */
+    --bg-card: #FFFFFF;
+    --accent: #FFB74D;       /* Earthy Orange */
+    --text-main: #2C3E50;
+    --text-muted: #7F8C8D;
+    --border: #E0E6ED;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 24px rgba(46, 125, 50, 0.08);
+    --shadow-hover: 0 12px 32px rgba(46, 125, 50, 0.15);
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =======================================
+   Navigation
+   ======================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active-link {
+    color: var(--primary);
+    border-bottom: 2px solid var(--accent);
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* =======================================
+   Main SPA Views
+   ======================================= */
+.view {
+    display: none;
+    animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =======================================
+   Hero Section
+   ======================================= */
+.hero {
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.05) 0%, rgba(102, 187, 106, 0.15) 100%);
+    padding: 80px 20px;
+}
+
+.hero-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.avatar-container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+}
+
+.hero-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 0 40px rgba(46, 125, 50, 0.65), 0 16px 40px rgba(46, 125, 50, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--accent);
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+}
+
+.icon-1 { top: 20px; left: -20px; animation-delay: 0s; }
+.icon-2 { bottom: 40px; right: -20px; animation-delay: 1.5s; }
+.icon-3 { top: 50px; right: -30px; animation-delay: 3s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.doctor-name-bubble {
+    margin-top: -25px; /* Pulls the bubble up to overlap the image */
+    background: white;
+    color: var(--primary);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--primary);
+    z-index: 4;
+    position: relative;
+}
+
+.hero-content {
+    flex: 1;
+    text-align: left;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+/* =======================================
+   Buttons & Inputs
+   ======================================= */
+.btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.w-100 { width: 100%; }
+
+input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+    resize: vertical;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+.reset-btn-danger {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.reset-btn-danger:hover {
+    background-color: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+/* =======================================
+   Dashboard & Cards
+   ======================================= */
+.dashboard {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card, .data-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+}
+
+.feature-card:hover, .data-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--secondary);
+}
+
+.feature-card .icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* =======================================
+   Modules Common Header
+   ======================================= */
+.module-header {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.module-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.search-bar {
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+/* =======================================
+   Dosha Quiz Styles
+   ======================================= */
+.dosha-quiz-container {
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.quiz-card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.quiz-option {
+    display: block;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.quiz-option:hover {
+    background: rgba(102, 187, 106, 0.1);
+    border-color: var(--secondary);
+}
+
+.result-card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.result-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.result-card .dosha-description {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+/* --- NEW: Dosha Results Visualization --- */
+.dosha-results-breakdown {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    text-align: left;
+}
+
+.dosha-bar-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.dosha-label {
+    width: 70px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.dosha-track {
+    flex: 1;
+    height: 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    margin: 0 15px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.dosha-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dosha-percent {
+    width: 50px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--text-muted);
+}
+
+.hidden { display: none !important; }
+
+/* =======================================
+   Forms (Diet & Tracker)
+   ======================================= */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto 60px;
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+/* =======================================
+   Tracker Dashboard
+   ======================================= */
+.tracker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.score-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 40px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.score-card h3 { color: white; }
+
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 20px auto;
+}
+
+/* =======================================
+   Tracker Chart
+   ======================================= */
+.chart-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-top: 30px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.tracker-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 150px;
+    margin-top: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.chart-bar-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 30px;
+}
+
+.chart-bar {
+    width: 100%;
+    background-color: var(--secondary);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    min-height: 4px;
+}
+
+.chart-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.chart-score {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+/* =======================================
+   Tracker Log History
+   ======================================= */
+.log-history-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-top: 30px;
+    text-align: left;
+    border: 1px solid var(--border);
+}
+
+.log-list {
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 10px;
+}
+
+.log-item {
+    background: var(--bg);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+.log-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.log-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.log-score-badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.log-note {
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* =======================================
+   Footer
+   ======================================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+/* =======================================
+   Responsive
+   ======================================= */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        right: 0;
+        top: 70px; /* Adjust based on navbar height */
+        background: var(--bg-card);
+        height: 100vh;
+        width: 60%;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 2rem;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        box-shadow: -5px 0px 15px rgba(0,0,0,0.1);
+        z-index: 99;
+    }
+
+    .nav-links.nav-active {
+        transform: translateX(0%);
+    }
+
+    .mobile-menu-btn { display: block; }
+    .hero h1 { font-size: 2.2rem; }
+    .tracker-grid { grid-template-columns: 1fr; }
+
+    .hero-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .avatar-container {
+        width: 250px;
+        height: 250px;
+    }
+
+    #herb-of-the-day {
+        flex-direction: column !important;
+        text-align: center !important;
+    }
+}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurCare | Digital Ayurveda Health Companion</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" data-target="home-view">
+            🌿 Ayur<span>Care</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-target="home-view">Home</a></li>
+            <li><a href="#" data-target="dosha-view">Dosha Quiz</a></li>
+            <li><a href="#" data-target="remedies-view">Remedies</a></li>
+            <li><a href="#" data-target="herbs-view">Herbs</a></li>
+            <li><a href="#" data-target="diet-view">Diet</a></li>
+            <li><a href="#" data-target="tracker-view">Tracker</a></li>
+        </ul>
+        <div class="mobile-menu-btn">☰</div>
+    </nav>
+
+    <!-- Main Content Area (SPA Routing) -->
+    <main id="app-container">
+        
+        <!-- 1. HOME VIEW -->
+        <section id="home-view" class="view active">
+            <header class="hero">
+                <div class="hero-layout">
+                    <div class="hero-visual">
+                        <div class="avatar-wrapper" style="display: flex; flex-direction: column; align-items: center;">
+                            <div class="avatar-container">
+                                <img src="assets/vaish.png" alt="Dr. Vaishnavi Mishra" class="hero-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Dr+Vaishnavi+Mishra&background=2E7D32&color=fff&size=350'">
+                                <div class="floating-icon icon-1">🩺</div>
+                                <div class="floating-icon icon-2">💉</div>
+                                <div class="floating-icon icon-3">🌿</div>
+                            </div>
+                            <div class="doctor-name-bubble">Dr. Vaishnavi Mishra</div>
+                        </div>
+                    </div>
+                    <div class="hero-content">
+                        <h1>Your Digital Ayurveda Health Companion</h1>
+                        <p>Discover your Dosha, find natural remedies, and track your daily wellness through the ancient wisdom of Ayurveda.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" data-target="dosha-view">Start Dosha Test</button>
+                            <button class="btn btn-outline" data-target="remedies-view">Explore Remedies</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="container" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                <div id="herb-of-the-day" class="feature-card" style="display: flex; align-items: center; gap: 25px; text-align: left; border-left: 6px solid var(--accent); padding: 30px;">
+                    <!-- Herb of the day injected here -->
+                </div>
+
+                <div class="feature-card" style="text-align: left; border-left: 6px solid var(--primary); padding: 30px;">
+                    <h3 style="margin-bottom: 20px; font-size: 1.4rem;">BMI Calculator</h3>
+                    <form id="bmi-form" class="custom-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Height (cm)</label>
+                                <input type="number" id="bmi-height" placeholder="175" step="any" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="bmi-weight" placeholder="70" step="any" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Calculate BMI</button>
+                    </form>
+                    <div id="bmi-result" class="hidden" style="margin-top: 15px; padding: 15px; border-radius: 8px; background: var(--bg);">
+                        <p style="margin-bottom: 5px;"><strong>Your BMI:</strong> <span id="bmi-value" style="font-size: 1.2rem; color: var(--primary);"></span></p>
+                        <p><strong>Category:</strong> <span id="bmi-category"></span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard">
+                <h2 class="section-title">Explore Your Wellness Tools</h2>
+                <div class="card-grid">
+                    <div class="feature-card" data-target="dosha-view">
+                        <div class="icon">🧘🏽‍♀️</div>
+                        <h3>Dosha Calculator</h3>
+                        <p>Discover your unique body constitution (Vata, Pitta, Kapha) with our interactive quiz.</p>
+                    </div>
+                    <div class="feature-card" data-target="remedies-view">
+                        <div class="icon">✨</div>
+                        <h3>Remedy Finder</h3>
+                        <p>Search natural Ayurvedic treatments for common ailments and daily health issues.</p>
+                    </div>
+                    <div class="feature-card" data-target="herbs-view">
+                        <div class="icon">🌿</div>
+                        <h3>Herb Encyclopedia</h3>
+                        <p>Learn about powerful healing herbs, their benefits, and how to use them safely.</p>
+                    </div>
+                    <div class="feature-card" data-target="diet-view">
+                        <div class="icon">🥗</div>
+                        <h3>Diet Planner</h3>
+                        <p>Generate personalized daily meal plans based on your Dosha and health goals.</p>
+                    </div>
+                    <div class="feature-card" data-target="tracker-view">
+                        <div class="icon">📊</div>
+                        <h3>Health Tracker</h3>
+                        <p>Log your daily habits and receive an Ayurveda health score with personalized tips.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- 2. DOSHA CALCULATOR VIEW -->
+        <section id="dosha-view" class="view">
+            <div class="container module-header">
+                <h2>Dosha Calculator</h2>
+                <p>Answer a few questions to discover your dominant Dosha.</p>
+            </div>
+            <div class="container dosha-quiz-container">
+                <div id="quiz-progress" class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <div id="quiz-question-container" class="quiz-card">
+                    <!-- Quiz Content dynamically injected here -->
+                </div>
+                <div id="quiz-result-container" class="result-card hidden">
+                    <h3 id="result-title">Your Primary Dosha is Vata!</h3>
+                    <p id="result-description" class="dosha-description">You have a predominance of the Vata dosha, characterized by the elements of space and air.</p>
+                    
+                    <div class="dosha-results-breakdown">
+                        <div class="dosha-bar-container">
+                            <div class="dosha-label">Vata</div>
+                            <div class="dosha-track"><div class="dosha-fill" id="vata-fill" style="background-color: #3498db;"></div></div>
+                            <div class="dosha-percent" id="vata-percent">0%</div>
+                        </div>
+                        <div class="dosha-bar-container">
+                            <div class="dosha-label">Pitta</div>
+                            <div class="dosha-track"><div class="dosha-fill" id="pitta-fill" style="background-color: #e74c3c;"></div></div>
+                            <div class="dosha-percent" id="pitta-percent">0%</div>
+                        </div>
+                        <div class="dosha-bar-container">
+                            <div class="dosha-label">Kapha</div>
+                            <div class="dosha-track"><div class="dosha-fill" id="kapha-fill" style="background-color: var(--primary);"></div></div>
+                            <div class="dosha-percent" id="kapha-percent">0%</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline" style="margin-top: 30px;" onclick="restartQuiz()">Take Quiz Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. REMEDY FINDER VIEW -->
+        <section id="remedies-view" class="view">
+            <div class="container module-header">
+                <h2>Remedy Finder</h2>
+                <p>Search for natural Ayurvedic solutions for your health concerns.</p>
+                <div class="search-bar">
+                    <input type="text" id="remedy-search" placeholder="Search for 'Hair Fall', 'Stress'...">
+                </div>
+            </div>
+            <div class="container">
+                <div id="remedies-results" class="card-grid">
+                    <!-- Remedies dynamically injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HERB ENCYCLOPEDIA VIEW -->
+        <section id="herbs-view" class="view">
+            <div class="container module-header">
+                <h2>Herb Encyclopedia</h2>
+                <p>Discover the healing powers of nature.</p>
+                <div class="search-bar">
+                    <input type="text" id="herb-search" placeholder="Search for 'Ashwagandha', 'Tulsi'...">
+                </div>
+            </div>
+            <div class="container">
+                <div id="herbs-results" class="card-grid">
+                    <!-- Herbs dynamically injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DIET PLANNER VIEW -->
+        <section id="diet-view" class="view">
+            <div class="container module-header">
+                <h2>Ayurvedic Diet Planner</h2>
+                <p>Get a meal plan balanced for your body type and goals.</p>
+            </div>
+            <div class="container form-container">
+                <form id="diet-form" class="custom-form">
+                    <div class="form-group">
+                        <label for="diet-dosha">Your Dominant Dosha</label>
+                        <select id="diet-dosha" required>
+                            <option value="vata">Vata (Air + Space)</option>
+                            <option value="pitta">Pitta (Fire + Water)</option>
+                            <option value="kapha">Kapha (Earth + Water)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="diet-goal">Health Goal</label>
+                        <select id="diet-goal" required>
+                            <option value="immunity">Boost Immunity</option>
+                            <option value="digestion">Improve Digestion</option>
+                            <option value="weight">Weight Management</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Generate Plan</button>
+                </form>
+                <div id="diet-plan-result" class="diet-result hidden">
+                    <!-- Diet plan dynamically injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. HEALTH TRACKER VIEW -->
+        <section id="tracker-view" class="view">
+            <div class="container module-header">
+                <h2>Daily Health Tracker</h2>
+                <p>Log your habits to balance your Doshas and earn your daily wellness score.</p>
+            </div>
+            <div class="container tracker-grid">
+                <div class="form-container">
+                    <form id="tracker-form" class="custom-form">
+                        <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                            <div>
+                                <label>Patient Name</label>
+                                <input type="text" id="track-name" placeholder="Full name" required>
+                            </div>
+                            <div>
+                                <label>Age</label>
+                                <input type="number" id="track-age" placeholder="Age" min="1" max="120" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Water Intake</label>
+                            <select id="track-water" required>
+                                <option value="low">Less than 5 glasses</option>
+                                <option value="medium">6-8 glasses</option>
+                                <option value="high">More than 8 glasses</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Sleep Hours</label>
+                            <select id="track-sleep" required>
+                                <option value="low">Less than 6 hours</option>
+                                <option value="medium">6-7 hours</option>
+                                <option value="high">8+ hours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Digestion Status</label>
+                            <select id="track-digestion" required>
+                                <option value="good">Light & Clear</option>
+                                <option value="fair">A bit sluggish / Bloated</option>
+                                <option value="poor">Constipated / Acidic</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Stress Level</label>
+                            <select id="track-stress" required>
+                                <option value="low">Calm & Relaxed</option>
+                                <option value="medium">Manageable Stress</option>
+                                <option value="high">High Anxiety/Stress</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Exercise / Movement</label>
+                            <select id="track-exercise" required>
+                                <option value="yes">Yes (30+ mins)</option>
+                                <option value="light">Light Movement</option>
+                                <option value="no">None</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Personal Note / Journal</label>
+                            <textarea id="track-note" rows="3" placeholder="How are you feeling right now? Any symptoms or thoughts?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Log Today's Health</button>
+                    </form>
+                </div>
+                <div class="tracker-dashboard">
+                    <div id="tracker-score-display" class="score-card">
+                        <h3>Today's Wellness Score</h3>
+                        <div class="score-circle">--</div>
+                        <p id="tracker-feedback">Submit your daily log to see insights.</p>
+                    </div>
+                    
+                    <div class="chart-card hidden" id="chart-card">
+                        <h3 style="margin-bottom: 10px; font-size: 1.2rem;">Past 30 Logs</h3>
+                        <div class="tracker-chart" id="tracker-chart"></div>
+                    </div>
+
+                    <div class="log-history-card hidden" id="log-history-card">
+                        <h3 style="margin-bottom: 15px; font-size: 1.2rem;">Health Journal</h3>
+                        <input type="text" id="journal-search" placeholder="Search by date, score, or keyword..." style="margin-bottom: 15px;">
+                        <div id="log-history-list" class="log-list"></div>
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button id="export-btn" class="btn btn-primary w-100">Download Medical Report (PDF)</button>
+                            <button id="reset-btn" class="btn btn-outline w-100 reset-btn-danger">Reset Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AyurCare. All rights reserved.</p>
+    </footer>
+
+    <!-- Modular Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/dosha.js"></script>
+    <script src="js/remedies.js"></script>
+    <script src="js/herbs.js"></script>
+    <script src="js/diet.js"></script>
+    <script src="js/tracker.js"></script>
+    <script src="js/bmi.js"></script>
+</body>
+</html>
